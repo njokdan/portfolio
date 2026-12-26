@@ -29,7 +29,7 @@ e = html.escape
 P = PERSON
 SITE = "https://njokdan.github.io" + BASE_PATH
 BP = BASE_PATH
-STATUS = {"live": "Live", "beta": "Public beta", "building": "In development", "client": "Client work"}
+STATUS = {"live": "Live", "beta": "Public beta", "building": "In development", "client": "Client work", "sample": "Work sample"}
 CASE = {c["id"]: c for c in CASES}
 for c in CASES: c.update(EXTRA[c["id"]])
 FAV_SVG = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#F4C20D'/>"
@@ -179,7 +179,7 @@ def home_body(L):
         f'<li class="stop s-{c["status"]}" style="--i:{i}"><a href="{L.case(c["id"])}">'
         f'<span class="dot" aria-hidden="true"></span><span class="stop-name">{e(c["name"])}</span>'
         f'<span class="stop-kind">{e(c["kind"])}</span><span class="stop-status">{STATUS[c["status"]]}</span></a></li>'
-        for i, c in enumerate(CASES))
+        for i, c in enumerate(CASES[:8]))
     proof = "".join(f'<li><b>{e(n)}</b><span>{e(t)}</span></li>' for n, t in PROOF)
     def row(c):
         visit = ext(c["links"][0][1], "Visit site" if c["status"] != "client" else "Consulting site", "btn btn-quiet") if c["links"] else ""
