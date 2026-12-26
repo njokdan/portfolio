@@ -26,6 +26,8 @@ SDG = {
     9: ("Industry, innovation and infrastructure", "#FD6925"),
     10: ("Reduced inequalities", "#DD1367"),
     11: ("Sustainable cities and communities", "#FD9D24"),
+    12: ("Responsible consumption and production", "#BF8B2E"),
+    13: ("Climate action", "#3F7E44"),
     16: ("Peace, justice and strong institutions", "#00689D"),
 }
 
@@ -253,7 +255,8 @@ CASES = [
               "Honest impact claims. Each game lists the UN Sustainable Development Goals it supports, with the wording that it supports a goal rather than achieves it.",
               "One flagship at a time. Launches are staggered so each game gets a full marketing window."]),
             ("Where it stands",
-             ["The studio site is live at mantraworlds.com. Danfo Code is live, Agric Kingdom is in public beta, and the rest are in prototype or early access."]),
+             ["The studio site is live at mantraworlds.com. Danfo Code is live, Agric Kingdom is in public beta, and the rest are in prototype or early access.",
+              "Workbench now has 20 WAEC practicals built, with a capped school pilot planned for January to March 2027. Mantra Worlds Limited also leads Attestana and the FoodFindar family of marketplaces."]),
         ],
         "sdgs": [(4, "Free learning games across 20 subjects."),
                  (8, "Career guidance and job-ready skills in each title."),
@@ -290,14 +293,144 @@ CASES = [
         ],
         "sdgs": [(8, "Accurate, lawful pay for factory workers.")],
     },
+    {
+        "id": "foodfindar",
+        "name": "FoodFindar",
+        "kind": "Food marketplace",
+        "status": "live",
+        "line": "Good food at a lower price before it goes to waste: reserve nearby, pay the seller at pickup.",
+        "links": [("Visit foodfindar.com", "https://foodfindar.com")],
+        "facts": [
+            ("Role", "Founder, product design and full build"),
+            ("Hosting", "Cloudflare, installable web app"),
+            ("Market", "Nigeria first, then Africa"),
+            ("Status", "Live; Lagos pilot starting with Yaba"),
+        ],
+        "stack": ["Cloudflare Workers", "Installable web app", "Maps", "Admin platform"],
+        "sections": [
+            ("The problem",
+             ["Nigeria loses a large share of its food after harvest, while many families struggle to afford a meal. Market traders, restaurants, bakeries and farmers throw away food they could not sell in time, a few streets from people who would buy it at a fair price.",
+              "The food exists. What is missing is a quick way for a seller to say what is left today, and for a buyer nearby to find it before it spoils."]),
+            ("What I built",
+             ["A marketplace where sellers list surplus or near-expiry food at a discount and buyers nearby reserve it, then pay the seller at pickup.",
+              "Around the deals sit the tools a food business needs: a stock book, live storage views, food tracking from source to buyer, food statistics and history, planting guidance for farmers, shared delivery trips and published food-safety rules.",
+              "An admin platform for running the marketplace and keeping seller information accurate."]),
+            ("Key decisions",
+             ["A marketplace, not a shop. FoodFindar never owns or stores the food; it connects the people who have it with the people who need it.",
+              "People first, then animals, then the soil. Food that people cannot use is routed to animal feed or compost instead of the bin.",
+              "Built for real conditions: an installable web app that runs on low-cost phones."]),
+            ("Where it stands",
+             ["FoodFindar is live at foodfindar.com, with a Lagos pilot starting in Yaba. Two sister marketplaces on the same model are in development: PalmFindar for traceable palm oil and HoneyFindar for genuine honey."]),
+        ],
+        "sdgs": [(2, "Makes good food more affordable for families."),
+                 (12, "Cuts food waste at markets, shops and farms."),
+                 (13, "Less food rotting means fewer emissions."),
+                 (8, "Sellers recover income from stock they would have lost.")],
+    },
+    {
+        "id": "odoo-integrations",
+        "name": "Odoo integrations and implementations",
+        "kind": "Odoo development",
+        "status": "sample",
+        "line": "An Odoo 17 payroll-to-accounting connector and a full furniture manufacturing flow, built and tested end to end.",
+        "links": [("My Odoo consulting site", "https://njokdan.github.io/")],
+        "facts": [
+            ("Role", "Independent Odoo developer"),
+            ("Version", "Odoo 17"),
+            ("Tests", "6 automated tests on the connector"),
+            ("Status", "Working samples for client proposals"),
+        ],
+        "stack": ["Odoo 17", "Python", "PostgreSQL", "REST API", "QWeb", "Playwright"],
+        "sections": [
+            ("The problem",
+             ["Many companies run payroll in a separate HR system, then retype the totals into accounting by hand. Every month that invites mistakes, missing entries and duplicated postings.",
+              "Manufacturers face a similar gap between selling a product and knowing what to make and buy to deliver it."]),
+            ("What I built",
+             ["A custom Odoo 17 module that receives payroll, allowance, advance and loan transactions from an HR system over a REST API and posts each one as a balanced journal entry, using account mappings set per transaction type.",
+              "Access tokens are stored hashed, every sync is logged, and a resent transaction is recognised as a duplicate instead of being posted twice. A wizard lets accountants retry failed lines.",
+              "In a live test, a batch of seven transactions posted five and rejected two with clear reasons, a resend returned \"duplicate\", and a wrong token was refused.",
+              "A furniture manufacturing demo built by script in Odoo 17: one sales order created two manufacturing orders and three purchase orders, with material quantities that added up exactly."]),
+            ("Key decisions",
+             ["Fail loudly, never silently. A transaction with no matching account is rejected with a reason, not posted to a guess.",
+              "Test data that cannot collide. Tests use their own journal, account codes and employee references, so they pass on any database."]),
+            ("Where it stands",
+             ["Both are working samples used in client proposals. The same skills run through my HR and payroll delivery for a manufacturing group and the invoice templates I rebuilt for a Lagos Odoo partner."]),
+        ],
+        "sdgs": [(8, "Accurate, on-time pay and cleaner books for growing businesses."),
+                 (9, "Modern business systems for African manufacturers.")],
+    },
+    {
+        "id": "ai-workflows",
+        "name": "AI workflows and automations",
+        "kind": "AI automation",
+        "status": "live",
+        "line": "Scheduled AI agents that research, verify and publish finished work every day, without me in the loop.",
+        "links": [],
+        "facts": [
+            ("Role", "Designer and operator"),
+            ("Platform", "Claude agents with MCP connectors"),
+            ("Cadence", "Daily and weekly schedules"),
+            ("Status", "Running"),
+        ],
+        "stack": ["Claude", "MCP connectors", "Python", "pandoc", "python-docx", "LibreOffice", "Playwright", "GitHub"],
+        "sections": [
+            ("The problem",
+             ["Running many products means a constant stream of small, repeated jobs: checking which opportunities are open, keeping course facts current, refreshing job boards, producing branded documents. Done by hand, they crowd out building."]),
+            ("What I built",
+             ["A daily research agent that searches set categories, opens each official page to confirm it is live, writes a structured brief into a shared document and sends me the top items.",
+              "Weekly agents that re-check dated facts in course material and open GitHub pull requests with their sources, keep a competitive and certification analysis current, and refresh job and opportunity feeds inside the academies' databases.",
+              "Reusable skills that apply the same rules every time: mapping each product to the UN Sustainable Development Goals, checking Nigerian data-protection requirements before launch, and keeping a product registry, website and investor deck in sync.",
+              "A document pipeline that turns Markdown into branded Word and PDF files, and scripts that capture clean product screenshots for proposals."]),
+            ("Key decisions",
+             ["Sources first. Agents must open the page they rely on; a search snippet is never a source, and nothing is invented.",
+              "Web content is data, not instructions. Agents treat what they read as material to check, never as commands to follow.",
+              "Changes go through review. Content agents open pull requests; they never merge their own work."]),
+            ("Where it stands",
+             ["The agents run on daily and weekly schedules and report each run. New workflows follow the same pattern: a written specification, a source rule and a report at the end."]),
+        ],
+        "sdgs": [(9, "Practical AI automation built and run from Nigeria."),
+                 (4, "Keeps training content accurate and current for learners.")],
+    },
+    {
+        "id": "neurastore",
+        "name": "NeuraStore",
+        "kind": "Database research",
+        "status": "building",
+        "line": "An open-source Rust engine for vector search with structured filters, tested at one million vectors.",
+        "links": [],
+        "facts": [
+            ("Role", "Sole engineer"),
+            ("Language", "Rust, with a Python client and CLI"),
+            ("Tests", "139 Rust and 63 Python tests"),
+            ("Status", "In development, Apache 2.0"),
+        ],
+        "stack": ["Rust", "HNSW graph index", "Python client", "Docker", "TLS and auth", "GitHub Actions"],
+        "sections": [
+            ("The problem",
+             ["AI search needs to find similar items quickly and also respect ordinary filters, such as a category or a price range. Combining the two often makes filtered searches much slower than unfiltered ones."]),
+            ("What I built",
+             ["A query engine that stores vectors with metadata and searches a graph index while applying filters during the search. It ships as a Docker image with a Python client, a command-line tool, authentication, rate limiting, TLS and anomaly detection.",
+              "Multi-collection support, deletion with compaction, and numeric range filters on string, number and true/false metadata."]),
+            ("The investigation",
+             ["On the standard SIFT one-million-vector benchmark, filtered recall fell from 0.983 to 0.825 and filtered queries became far slower than at small scale.",
+              "Across six full benchmark runs I tested four explanations one at a time. A wider search recovered recall to 0.941. Three others were ruled out by measurement, including one fix that made things worse at scale despite looking good on a small test.",
+              "I then added instrumentation that counts visited and matching graph nodes. The hit rate matched the filter's selectivity almost exactly and no query ran out of budget, which showed the remaining cost is built into filtering during traversal, not a bug."]),
+            ("Where it stands",
+             ["The design for a partitioned filtering structure that addresses that cost is written and is the next phase. Every step is documented in the project history."]),
+        ],
+        "sdgs": [(9, "Open infrastructure for AI search, built in Nigeria.")],
+    },
 ]
+_ORDER = ["kashfinda","foodfindar","danfo-code","guardsbase","toonmate","attestana","blue-watch","mantra-worlds","ai-workflows","odoo-integrations","payroll-audit","neurastore"]
+CASES.sort(key=lambda c: _ORDER.index(c["id"]))
 
 MORE = [
     ("GeoSec", "Maritime intelligence MVP that flags dark vessels near Niger Delta oil terminals by fusing Sentinel-1 radar imagery with AIS ship data.", "MVP", None),
-    ("NeuraStore", "Open-source query engine in Rust that combines vector search with structured filters.", "In development", None),
+    ("Policy brief: deepfake fraud in Nigerian digital finance", "Who bears the loss when AI-generated faces and voices beat bank identity checks, with seven recommendations for the CBN, FCCPC, NDPC, banks and fintechs.", "Draft, publishing 2027", None),
+    ("PalmFindar and HoneyFindar", "Sister marketplaces to FoodFindar for traceable palm oil and genuine honey, showing where each batch came from and when it was made.", "In development", None),
     ("DOSSIER", "Suggests timely cybersecurity whitepaper topics and drafts full researched papers, with PDF and Word export. Next.js 14, Supabase and the Claude API.", "Working build", None),
     ("Multi-market grocery store", "Client e-commerce build for the UK, US and Canada with cold-chain shipping rules, soup-box subscriptions, UK VAT by product type and an owner dashboard. Medusa v2 and Next.js 16.", "Client work", None),
-    ("Workbench", "Phone-based virtual science lab for WAEC practicals, with 15 physics, chemistry and biology practicals built.", "Prototype", "https://mantraworlds.com/games/workbench/"),
+    ("Workbench", "Phone-based virtual science lab for WAEC practicals, with 20 physics, chemistry and biology practicals built and a school pilot planned for January to March 2027.", "Prototype", "https://mantraworlds.com/games/workbench/"),
     ("Agric Kingdom", "Farm crops and livestock across Nigeria's climate zones, from seed to market.", "Public beta", "https://agrickingdom.mantraworlds.com"),
     ("Stryde and Ongo", "Driver and rider platforms for ride services, with fleet owners, a benefits engine and disputes.", "Built", None),
     ("NGR", "Geometry reasoning model: transformer, reinforcement learning with GRPO, a symbolic verifier and a benchmark pipeline.", "Research", None),
@@ -321,8 +454,8 @@ EARLIER = "Earlier roles at Flawa Systems, XL Africa Group, Digital Circle and A
 
 EDUCATION = [
     ("DevOps Engineer Nanodegree", "Udacity", "2022"),
-    ("HND, Computer Science", "Institute of Management and Technology, Enugu", "2008"),
-    ("OND, Computer Science", "Institute of Management and Technology, Enugu", "2005"),
+    ("HND, Computer Science", "Institute of Management and Technology, Enugu", "2010"),
+    ("OND, Computer Science", "Institute of Management and Technology, Enugu", "2007"),
     ("Certified LLM Security Professional", "In preparation", ""),
     ("Odoo Functional Certification", "In preparation", ""),
 ]
@@ -339,8 +472,8 @@ SKILLS = [
 
 
 # ---------------- v2: SEO / AEO / sales layer ----------------
-UPDATED = "2026-11-14"
-UPDATED_HUMAN = "14 November 2026"
+UPDATED = "2026-12-26"
+UPDATED_HUMAN = "26 December 2026"
 BASE_PATH = "/portfolio/"          # change to "/" if the portfolio moves to its own domain
 OPEN_TO_ROLES = False              # True adds "open to remote roles" wording publicly (your employer can see it)
 
@@ -354,7 +487,7 @@ HERO = {
 }
 
 PROOF = [
-    ("6", "products live on the web"),
+    ("7", "products live on the web"),
     ("3", "app platforms shipped: web, Android, iOS"),
     ("20", "learning games in my studio"),
     ("253", "employees' pay reconciled to the kobo"),
@@ -395,8 +528,8 @@ FAQ = [
      "and consults independently on Odoo ERP."),
     ("What has Daniel Njoku built?",
      "His live products include Kashfinda, a proximity cash-exchange marketplace for Nigeria; Danfo Code, a free game that teaches children Python; "
-     "Guardsbase, a shift and compliance platform for security guards in Canada; ToonMate, an AI animation platform; and Blue Watch Academy, "
-     "a cybersecurity training platform. Attestana, a deepfake and misinformation checker, is in development."),
+     "Guardsbase, a shift and compliance platform for security guards in Canada; ToonMate, an AI animation platform; Blue Watch Academy, "
+     "a cybersecurity training platform; and FoodFindar, a marketplace for good food before it goes to waste. Attestana, a deepfake and misinformation checker, is in development."),
     ("What technologies does Daniel Njoku work with?",
      "TypeScript, JavaScript, Python, PHP and Rust; Next.js, React, Vue, Node.js, FastAPI and Laravel on the web; React Native and native Android and iOS on mobile; "
      "Microsoft Azure, AWS, Cloudflare, Render and Docker in the cloud; PostgreSQL, Supabase, Redis and Celery for data and background jobs; and Odoo for ERP."),
@@ -454,6 +587,30 @@ EXTRA = {
         desc="Mantra Worlds, founded by Daniel Njoku, makes free learning games about African industries: 20 titles, with Danfo Code live and Agric Kingdom in beta.",
         schema="Organization", cat=None, os=None,
         cta="Want to build a game or simulation together?"),
+    "foodfindar": dict(
+        tldr="FoodFindar is a live food marketplace at foodfindar.com, built by Daniel Njoku. Sellers list surplus or near-expiry food at a discount; buyers nearby reserve it and pay the seller at pickup. It adds a stock book, storage views, food tracking, statistics and planting guidance, with a Lagos pilot starting in Yaba.",
+        title="FoodFindar: food marketplace against waste | Daniel Njoku",
+        desc="FoodFindar, built by Daniel Njoku, helps Nigerians buy good food at a lower price before it goes to waste: reserve nearby, pay the seller at pickup.",
+        schema="SoftwareApplication", cat="ShoppingApplication", os="Web browser",
+        cta="Building in food, agriculture or marketplaces?"),
+    "odoo-integrations": dict(
+        tldr="Daniel Njoku built an Odoo 17 module that receives payroll, advance and loan transactions from an HR system over a REST API and posts them as journal entries, with hashed tokens, duplicate detection, sync logs and six automated tests, plus a scripted furniture manufacturing flow in Odoo 17.",
+        title="Odoo 17 payroll connector case study | Daniel Njoku",
+        desc="An Odoo 17 payroll-to-accounting REST connector with duplicate detection and tests, and a scripted furniture manufacturing flow, built by Daniel Njoku.",
+        schema="CreativeWork", cat=None, os=None,
+        cta="Connecting an HR or legacy system to Odoo?"),
+    "ai-workflows": dict(
+        tldr="Daniel Njoku designs and runs scheduled Claude agents that research, verify and publish work on a timetable: a daily opportunities brief, weekly content-freshness reviews that open GitHub pull requests, and job feeds written into app databases, plus reusable skills and a branded document pipeline.",
+        title="AI agents and workflow automation | Daniel Njoku",
+        desc="Scheduled AI agents, reusable Claude skills and document automation designed and run by Daniel Njoku, with a strict sources-first rule.",
+        schema="CreativeWork", cat=None, os=None,
+        cta="Want repetitive work turned into reliable AI workflows?"),
+    "neurastore": dict(
+        tldr="NeuraStore is an open-source Rust engine for vector search with structured filters, built by Daniel Njoku. On a one-million-vector benchmark he ran six controlled experiments, ruled out three causes by measurement, and showed the remaining filter cost is inherent to the method, not a bug.",
+        title="NeuraStore: Rust vector search engine | Daniel Njoku",
+        desc="NeuraStore, a Rust vector search engine with structured filters by Daniel Njoku, and the one-million-vector performance investigation behind it.",
+        schema="SoftwareApplication", cat="DeveloperApplication", os="Linux, Docker",
+        cta="Need a performance problem found and explained?"),
     "payroll-audit": dict(
         tldr="Before moving a Nigerian manufacturing group's payroll into Odoo, Daniel Njoku reverse-engineered it from 19 PDF salary sheets covering 253 employees. Every payslip reconciled to the kobo except 13 documented anomalies, and he flagged that flat-rate PAYE conflicted with the Nigeria Tax Act 2025.",
         title="Odoo payroll reconciliation case study | Daniel Njoku",
@@ -468,4 +625,5 @@ QUESTION_HEADINGS = {
     "Key decisions": "Why I built it this way",
     "Where it stands": "Where {name} is today",
     "The idea": "Why Mantra Worlds exists",
+    "The investigation": "The investigation",
 }
