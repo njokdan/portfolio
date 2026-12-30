@@ -171,7 +171,7 @@ CASES = [
         "facts": [
             ("Role", "Founder, architecture and full build"),
             ("Backend", "Python API, async database layer, Celery, Docker"),
-            ("Tests", "451 automated tests passing"),
+            ("Tests", "593 automated tests passing"),
             ("Status", "In development, not yet public"),
         ],
         "stack": ["Python", "Celery", "Docker", "Hive", "Reality Defender", "Google Cloud Vision", "TinEye", "WhatsApp"],
@@ -188,9 +188,9 @@ CASES = [
             ("Key decisions",
              ["People decide, the system advises. Automated signals inform a human reviewer instead of publishing verdicts on their own.",
               "Use the best existing detectors, then add what they miss. Attestana calls Hive and Reality Defender and adds local context, personas and provenance on top.",
-              "Built in small, tested phases, 29 so far, so each layer works before the next one depends on it."]),
+              "Built in small, tested phases, 41 so far, so each layer works before the next one depends on it."]),
             ("Where it stands",
-             ["Attestana is in development and the domain attestana.com is secured. Next come the review console and a Nigerian benchmark dataset, then a country-by-country rollout across Africa."]),
+             ["Attestana is in development and the domain attestana.com is secured. The analyst review console, a benchmark gate, a fraud feed for banks and telecoms, impersonation checks and multi-provider payments are now built. Next comes deployment, then a Nigerian benchmark dataset and a country-by-country rollout across Africa."]),
         ],
         "sdgs": [(16, "Protects public trust and access to accurate information."),
                  (10, "Covers languages and communities global tools overlook.")],
@@ -235,19 +235,21 @@ CASES = [
         "status": "live",
         "line": "A Lagos studio making free learning games about the industries that run Africa, from farming to power grids.",
         "links": [("Visit mantraworlds.com", "https://mantraworlds.com"),
-                  ("Play Agric Kingdom (beta)", "https://agrickingdom.mantraworlds.com")],
+                  ("Play Agric Kingdom (beta)", "https://agrickingdom.mantraworlds.com"),
+                  ("Play Kobo Sense (beta)", "https://kobosense.mantraworlds.com"),
+                  ("Play Silica Kingdom (beta)", "https://silicakingdom.mantraworlds.com")],
         "facts": [
             ("Role", "Founder and CEO, lead engineer"),
-            ("Titles", "20 learning games in the catalogue"),
+            ("Titles", "21 learning games in the catalogue"),
             ("Hosting", "Cloudflare, shared Supabase backend"),
-            ("Status", "Danfo Code live, Agric Kingdom in public beta, others in prototype"),
+            ("Status", "Danfo Code live; Agric Kingdom, Kobo Sense and Silica Kingdom in public beta; others in prototype"),
         ],
         "stack": ["Shared game engine", "Supabase", "Cloudflare", "Three.js", "On-device speech"],
         "sections": [
             ("The idea",
              ["Most young Africans never see how electricity reaches their homes, how crude oil becomes fuel, or how a farm feeds a city. Each Mantra game teaches one industry end to end, from beginner to professional, in places players recognise."]),
             ("What I built",
-             ["A catalogue of 20 titles, including Danfo Code (coding), Agric Kingdom (farming), Volt Kingdom (power grids), Petro Kingdom (oil and gas), Nimbus Kingdom (cloud and data centres), Drone Kingdom, Servo Kingdom (robotics), Algo Kingdom (algorithms), Esho Guardians (security operations) and Workbench (WAEC science practicals).",
+             ["A catalogue of 21 titles, including Danfo Code (coding), Agric Kingdom (farming), Kobo Sense (personal finance), Silica Kingdom (sand to glass and solar), Volt Kingdom (power grids), Petro Kingdom (oil and gas), Nimbus Kingdom (cloud and data centres), Drone Kingdom, Servo Kingdom (robotics), Algo Kingdom (algorithms), Esho Guardians (security operations) and Workbench (WAEC science practicals).",
               "One shared engine and one shared backend for accounts, leaderboards, classrooms and cloud saves, with separate staging and production environments.",
               "A games registry that acts as the single source of truth for the website, the investor deck and the company documents, so they never disagree."]),
             ("Key decisions",
@@ -255,10 +257,11 @@ CASES = [
               "Honest impact claims. Each game lists the UN Sustainable Development Goals it supports, with the wording that it supports a goal rather than achieves it.",
               "One flagship at a time. Launches are staggered so each game gets a full marketing window."]),
             ("Where it stands",
-             ["The studio site is live at mantraworlds.com. Danfo Code is live, Agric Kingdom is in public beta, and the rest are in prototype or early access.",
-              "Workbench now has 20 WAEC practicals built, with a capped school pilot planned for January to March 2027. Mantra Worlds Limited also leads Attestana and the FoodFindar family of marketplaces."]),
+             ["The studio site is live at mantraworlds.com. Danfo Code is live; Agric Kingdom, Kobo Sense and Silica Kingdom are in public beta; the rest are in prototype or early access.",
+              "Drone Kingdom (v0.8) now has a 3D mission campaign, lesson plans for teachers and a school league. Esho Guardians (v40) adds an AI Security Lab for defending AI systems.",
+              "Workbench now has 20 WAEC practicals built, with a capped school pilot planned for January to March 2027. Mantra Worlds Limited also leads Attestana and the Findar family of marketplaces (FoodFindar, PalmFindar, HoneyFindar and GasFindar)."]),
         ],
-        "sdgs": [(4, "Free learning games across 20 subjects."),
+        "sdgs": [(4, "Free learning games across 21 subjects."),
                  (8, "Career guidance and job-ready skills in each title."),
                  (9, "Teaches how infrastructure and industry work."),
                  (2, "Agric Kingdom covers farming and food."),
@@ -320,7 +323,7 @@ CASES = [
               "People first, then animals, then the soil. Food that people cannot use is routed to animal feed or compost instead of the bin.",
               "Built for real conditions: an installable web app that runs on low-cost phones."]),
             ("Where it stands",
-             ["FoodFindar is live at foodfindar.com, with a Lagos pilot starting in Yaba. Two sister marketplaces on the same model are in development: PalmFindar for traceable palm oil and HoneyFindar for genuine honey."]),
+             ["FoodFindar is live at foodfindar.com, with a Lagos pilot starting in Yaba. Two sister marketplaces on the same model are in development, PalmFindar for traceable palm oil and HoneyFindar for genuine honey, and a third, GasFindar for cooking gas, is online for testing."]),
         ],
         "sdgs": [(2, "Makes good food more affordable for families."),
                  (12, "Cuts food waste at markets, shops and farms."),
@@ -428,6 +431,10 @@ MORE = [
     ("GeoSec", "Maritime intelligence MVP that flags dark vessels near Niger Delta oil terminals by fusing Sentinel-1 radar imagery with AIS ship data.", "MVP", None),
     ("Policy brief: deepfake fraud in Nigerian digital finance", "Who bears the loss when AI-generated faces and voices beat bank identity checks, with seven recommendations for the CBN, FCCPC, NDPC, banks and fintechs.", "Draft, publishing 2027", None),
     ("PalmFindar and HoneyFindar", "Sister marketplaces to FoodFindar for traceable palm oil and genuine honey, showing where each batch came from and when it was made.", "In development", None),
+    ("GasFindar", "Cooking gas marketplace: find sellers that are open with gas in stock, see the price per kg, request a refill, with a cylinder safety register and in-app signed agreements for buyers, sellers and riders. Delivery stays off until the regulator, NMDPRA, answers on permits.", "Online for testing, Yaba and Surulere pilot next", "https://gasfindar.inframesh.workers.dev"),
+    ("KashPally", "A money friend for traders and small businesses: a shared, confirmed record of who owes whom, payments matched from any bank, business books, ajo group savings and collections for schools, faith groups and landlords. Works on low-cost phones with little or no internet.", "Trial online; first tests with traders planned for January 2027", "https://kashpally.inframesh.workers.dev"),
+    ("Benchside", "Offline-capable virtual training lab and health-careers academy: 18 simulations, 17 OSCE stations, about 330 lessons across 14 tracks and exam practice, in 8 interface languages. Workforce education only, with no patient data.", "Live", "https://benchside-9fc.pages.dev"),
+    ("GreenScape GeoAI Challenge", "Selected by Data Science Nigeria to build vegetation-mapping models from high-resolution drone imagery that work across locations worldwide. Model due January 2027.", "Selected participant, Dec 2026", None),
     ("DOSSIER", "Suggests timely cybersecurity whitepaper topics and drafts full researched papers, with PDF and Word export. Next.js 14, Supabase and the Claude API.", "Working build", None),
     ("Multi-market grocery store", "Client e-commerce build for the UK, US and Canada with cold-chain shipping rules, soup-box subscriptions, UK VAT by product type and an owner dashboard. Medusa v2 and Next.js 16.", "Client work", None),
     ("Workbench", "Phone-based virtual science lab for WAEC practicals, with 20 physics, chemistry and biology practicals built and a school pilot planned for January to March 2027.", "Prototype", "https://mantraworlds.com/games/workbench/"),
@@ -472,8 +479,8 @@ SKILLS = [
 
 
 # ---------------- v2: SEO / AEO / sales layer ----------------
-UPDATED = "2026-12-26"
-UPDATED_HUMAN = "26 December 2026"
+UPDATED = "2026-12-30"
+UPDATED_HUMAN = "30 December 2026"
 BASE_PATH = "/portfolio/"          # change to "/" if the portfolio moves to its own domain
 OPEN_TO_ROLES = False              # True adds "open to remote roles" wording publicly (your employer can see it)
 
@@ -487,11 +494,12 @@ HERO = {
 }
 
 PROOF = [
-    ("7", "products live on the web"),
+    # counted from the entries above: live case studies that are products, plus live items in MORE
+    (str(sum(c["status"]=="live" and c["id"]!="ai-workflows" for c in CASES) + sum(m[2].startswith("Live") for m in MORE)), "products live on the web"),
     ("3", "app platforms shipped: web, Android, iOS"),
-    ("20", "learning games in my studio"),
+    ("21", "learning games in my studio"),
     ("253", "employees' pay reconciled to the kobo"),
-    ("451", "automated tests on Attestana"),
+    ("593", "automated tests on Attestana"),
 ]
 
 WHY = [
@@ -529,7 +537,7 @@ FAQ = [
     ("What has Daniel Njoku built?",
      "His live products include Kashfinda, a proximity cash-exchange marketplace for Nigeria; Danfo Code, a free game that teaches children Python; "
      "Guardsbase, a shift and compliance platform for security guards in Canada; ToonMate, an AI animation platform; Blue Watch Academy, "
-     "a cybersecurity training platform; and FoodFindar, a marketplace for good food before it goes to waste. Attestana, a deepfake and misinformation checker, is in development."),
+     "a cybersecurity training platform; and FoodFindar, a marketplace for good food before it goes to waste. Attestana, a deepfake and misinformation checker, is in development. GasFindar, a cooking gas marketplace, and KashPally, a money-friend app for traders and small businesses, are online for testing ahead of Lagos pilots."),
     ("What technologies does Daniel Njoku work with?",
      "TypeScript, JavaScript, Python, PHP and Rust; Next.js, React, Vue, Node.js, FastAPI and Laravel on the web; React Native and native Android and iOS on mobile; "
      "Microsoft Azure, AWS, Cloudflare, Render and Docker in the cloud; PostgreSQL, Supabase, Redis and Celery for data and background jobs; and Odoo for ERP."),
@@ -570,9 +578,9 @@ EXTRA = {
         schema="SoftwareApplication", cat="MultimediaApplication", os="Web browser",
         cta="Production bugs that won't go away?"),
     "attestana": dict(
-        tldr="Attestana is a deepfake and misinformation detection platform in development by Daniel Njoku, starting with Nigeria. It fuses three detection signals into a confidence-banded verdict, checks claims against what public figures have confirmed, takes tips over WhatsApp and flags real media shown out of context. It has 451 automated tests passing.",
+        tldr="Attestana is a deepfake and misinformation detection platform in development by Daniel Njoku, starting with Nigeria. It fuses three detection signals into a confidence-banded verdict, checks claims against what public figures have confirmed, takes tips over WhatsApp and flags real media shown out of context. It has 593 automated tests passing.",
         title="Attestana: deepfake detection for Nigeria | Daniel Njoku",
-        desc="Attestana, in development by Daniel Njoku, detects deepfakes and out-of-context media for Nigeria, with a WhatsApp tipline, human review and 451 passing tests.",
+        desc="Attestana, in development by Daniel Njoku, detects deepfakes and out-of-context media for Nigeria, with a WhatsApp tipline, human review and 593 passing tests.",
         schema="SoftwareApplication", cat="SecurityApplication", os="Web, API, WhatsApp",
         cta="Working on trust, safety or misinformation?"),
     "blue-watch": dict(
@@ -582,9 +590,9 @@ EXTRA = {
         schema="SoftwareApplication", cat="EducationalApplication", os="Web browser",
         cta="Need a training platform for your team?"),
     "mantra-worlds": dict(
-        tldr="Mantra Worlds is a Lagos learning games studio founded by Daniel Njoku. It makes free games that teach the industries that run Africa, with 20 titles in its catalogue: Danfo Code is live, Agric Kingdom is in public beta, and the rest are in prototype. Every game passes a data protection launch gate before release.",
+        tldr="Mantra Worlds is a Lagos learning games studio founded by Daniel Njoku. It makes free games that teach the industries that run Africa, with 21 titles in its catalogue: Danfo Code is live, Agric Kingdom, Kobo Sense and Silica Kingdom are in public beta, and the rest are in prototype. Every game passes a data protection launch gate before release.",
         title="Mantra Worlds: African learning games studio | Daniel Njoku",
-        desc="Mantra Worlds, founded by Daniel Njoku, makes free learning games about African industries: 20 titles, with Danfo Code live and Agric Kingdom in beta.",
+        desc="Mantra Worlds, founded by Daniel Njoku, makes free learning games about African industries: 21 titles, with Danfo Code live and three games in public beta.",
         schema="Organization", cat=None, os=None,
         cta="Want to build a game or simulation together?"),
     "foodfindar": dict(

@@ -1,6 +1,6 @@
 # Daniel Njoku, software engineer in Lagos, Nigeria
 
-Last updated 2026-12-26. Canonical: https://njokdan.github.io/portfolio/
+Last updated 2026-12-30. Canonical: https://njokdan.github.io/portfolio/
 
 I turn real-world problems into software people actually use.
 
@@ -14,7 +14,7 @@ Daniel Njoku is a software engineer based in Lagos, Nigeria, who designs, builds
 
 ### What has Daniel Njoku built?
 
-His live products include Kashfinda, a proximity cash-exchange marketplace for Nigeria; Danfo Code, a free game that teaches children Python; Guardsbase, a shift and compliance platform for security guards in Canada; ToonMate, an AI animation platform; Blue Watch Academy, a cybersecurity training platform; and FoodFindar, a marketplace for good food before it goes to waste. Attestana, a deepfake and misinformation checker, is in development.
+His live products include Kashfinda, a proximity cash-exchange marketplace for Nigeria; Danfo Code, a free game that teaches children Python; Guardsbase, a shift and compliance platform for security guards in Canada; ToonMate, an AI animation platform; Blue Watch Academy, a cybersecurity training platform; and FoodFindar, a marketplace for good food before it goes to waste. Attestana, a deepfake and misinformation checker, is in development. GasFindar, a cooking gas marketplace, and KashPally, a money-friend app for traders and small businesses, are online for testing ahead of Lagos pilots.
 
 ### What technologies does Daniel Njoku work with?
 
@@ -143,7 +143,7 @@ Built for real conditions: an installable web app that runs on low-cost phones.
 
 ### Where FoodFindar is today
 
-FoodFindar is live at foodfindar.com, with a Lagos pilot starting in Yaba. Two sister marketplaces on the same model are in development: PalmFindar for traceable palm oil and HoneyFindar for genuine honey.
+FoodFindar is live at foodfindar.com, with a Lagos pilot starting in Yaba. Two sister marketplaces on the same model are in development, PalmFindar for traceable palm oil and HoneyFindar for genuine honey, and a third, GasFindar for cooking gas, is online for testing.
 
 ### UN Sustainable Development Goals supported
 
@@ -290,11 +290,11 @@ ToonMate is live at toonm8.com and was introduced publicly on LinkedIn. It is al
 URL: https://njokdan.github.io/portfolio/work/attestana/
 Status: In development
 
-Attestana is a deepfake and misinformation detection platform in development by Daniel Njoku, starting with Nigeria. It fuses three detection signals into a confidence-banded verdict, checks claims against what public figures have confirmed, takes tips over WhatsApp and flags real media shown out of context. It has 451 automated tests passing.
+Attestana is a deepfake and misinformation detection platform in development by Daniel Njoku, starting with Nigeria. It fuses three detection signals into a confidence-banded verdict, checks claims against what public figures have confirmed, takes tips over WhatsApp and flags real media shown out of context. It has 593 automated tests passing.
 
 - Role: Founder, architecture and full build
 - Backend: Python API, async database layer, Celery, Docker
-- Tests: 451 automated tests passing
+- Tests: 593 automated tests passing
 - Status: In development, not yet public
 - Built with: Python, Celery, Docker, Hive, Reality Defender, Google Cloud Vision, TinEye, WhatsApp
 
@@ -322,11 +322,11 @@ People decide, the system advises. Automated signals inform a human reviewer ins
 
 Use the best existing detectors, then add what they miss. Attestana calls Hive and Reality Defender and adds local context, personas and provenance on top.
 
-Built in small, tested phases, 29 so far, so each layer works before the next one depends on it.
+Built in small, tested phases, 41 so far, so each layer works before the next one depends on it.
 
 ### Where Attestana is today
 
-Attestana is in development and the domain attestana.com is secured. Next come the review console and a Nigerian benchmark dataset, then a country-by-country rollout across Africa.
+Attestana is in development and the domain attestana.com is secured. The analyst review console, a benchmark gate, a fraud feed for banks and telecoms, impersonation checks and multi-provider payments are now built. Next comes deployment, then a Nigerian benchmark dataset and a country-by-country rollout across Africa.
 
 ### UN Sustainable Development Goals supported
 
@@ -385,13 +385,15 @@ URL: https://njokdan.github.io/portfolio/work/mantra-worlds/
 Status: Live
 Link: https://mantraworlds.com
 Link: https://agrickingdom.mantraworlds.com
+Link: https://kobosense.mantraworlds.com
+Link: https://silicakingdom.mantraworlds.com
 
-Mantra Worlds is a Lagos learning games studio founded by Daniel Njoku. It makes free games that teach the industries that run Africa, with 20 titles in its catalogue: Danfo Code is live, Agric Kingdom is in public beta, and the rest are in prototype. Every game passes a data protection launch gate before release.
+Mantra Worlds is a Lagos learning games studio founded by Daniel Njoku. It makes free games that teach the industries that run Africa, with 21 titles in its catalogue: Danfo Code is live, Agric Kingdom, Kobo Sense and Silica Kingdom are in public beta, and the rest are in prototype. Every game passes a data protection launch gate before release.
 
 - Role: Founder and CEO, lead engineer
-- Titles: 20 learning games in the catalogue
+- Titles: 21 learning games in the catalogue
 - Hosting: Cloudflare, shared Supabase backend
-- Status: Danfo Code live, Agric Kingdom in public beta, others in prototype
+- Status: Danfo Code live; Agric Kingdom, Kobo Sense and Silica Kingdom in public beta; others in prototype
 - Built with: Shared game engine, Supabase, Cloudflare, Three.js, On-device speech
 
 ### Why Mantra Worlds exists
@@ -400,7 +402,7 @@ Most young Africans never see how electricity reaches their homes, how crude oil
 
 ### What I built
 
-A catalogue of 20 titles, including Danfo Code (coding), Agric Kingdom (farming), Volt Kingdom (power grids), Petro Kingdom (oil and gas), Nimbus Kingdom (cloud and data centres), Drone Kingdom, Servo Kingdom (robotics), Algo Kingdom (algorithms), Esho Guardians (security operations) and Workbench (WAEC science practicals).
+A catalogue of 21 titles, including Danfo Code (coding), Agric Kingdom (farming), Kobo Sense (personal finance), Silica Kingdom (sand to glass and solar), Volt Kingdom (power grids), Petro Kingdom (oil and gas), Nimbus Kingdom (cloud and data centres), Drone Kingdom, Servo Kingdom (robotics), Algo Kingdom (algorithms), Esho Guardians (security operations) and Workbench (WAEC science practicals).
 
 One shared engine and one shared backend for accounts, leaderboards, classrooms and cloud saves, with separate staging and production environments.
 
@@ -416,13 +418,15 @@ One flagship at a time. Launches are staggered so each game gets a full marketin
 
 ### Where Mantra Worlds is today
 
-The studio site is live at mantraworlds.com. Danfo Code is live, Agric Kingdom is in public beta, and the rest are in prototype or early access.
+The studio site is live at mantraworlds.com. Danfo Code is live; Agric Kingdom, Kobo Sense and Silica Kingdom are in public beta; the rest are in prototype or early access.
 
-Workbench now has 20 WAEC practicals built, with a capped school pilot planned for January to March 2027. Mantra Worlds Limited also leads Attestana and the FoodFindar family of marketplaces.
+Drone Kingdom (v0.8) now has a 3D mission campaign, lesson plans for teachers and a school league. Esho Guardians (v40) adds an AI Security Lab for defending AI systems.
+
+Workbench now has 20 WAEC practicals built, with a capped school pilot planned for January to March 2027. Mantra Worlds Limited also leads Attestana and the Findar family of marketplaces (FoodFindar, PalmFindar, HoneyFindar and GasFindar).
 
 ### UN Sustainable Development Goals supported
 
-- Goal 4 (Quality education): Free learning games across 20 subjects.
+- Goal 4 (Quality education): Free learning games across 21 subjects.
 - Goal 8 (Decent work and economic growth): Career guidance and job-ready skills in each title.
 - Goal 9 (Industry, innovation and infrastructure): Teaches how infrastructure and industry work.
 - Goal 2 (Zero hunger): Agric Kingdom covers farming and food.
@@ -600,6 +604,10 @@ The design for a partitioned filtering structure that addresses that cost is wri
 - GeoSec (MVP): Maritime intelligence MVP that flags dark vessels near Niger Delta oil terminals by fusing Sentinel-1 radar imagery with AIS ship data.
 - Policy brief: deepfake fraud in Nigerian digital finance (Draft, publishing 2027): Who bears the loss when AI-generated faces and voices beat bank identity checks, with seven recommendations for the CBN, FCCPC, NDPC, banks and fintechs.
 - PalmFindar and HoneyFindar (In development): Sister marketplaces to FoodFindar for traceable palm oil and genuine honey, showing where each batch came from and when it was made.
+- GasFindar (Online for testing, Yaba and Surulere pilot next): Cooking gas marketplace: find sellers that are open with gas in stock, see the price per kg, request a refill, with a cylinder safety register and in-app signed agreements for buyers, sellers and riders. Delivery stays off until the regulator, NMDPRA, answers on permits.
+- KashPally (Trial online; first tests with traders planned for January 2027): A money friend for traders and small businesses: a shared, confirmed record of who owes whom, payments matched from any bank, business books, ajo group savings and collections for schools, faith groups and landlords. Works on low-cost phones with little or no internet.
+- Benchside (Live): Offline-capable virtual training lab and health-careers academy: 18 simulations, 17 OSCE stations, about 330 lessons across 14 tracks and exam practice, in 8 interface languages. Workforce education only, with no patient data.
+- GreenScape GeoAI Challenge (Selected participant, Dec 2026): Selected by Data Science Nigeria to build vegetation-mapping models from high-resolution drone imagery that work across locations worldwide. Model due January 2027.
 - DOSSIER (Working build): Suggests timely cybersecurity whitepaper topics and drafts full researched papers, with PDF and Word export. Next.js 14, Supabase and the Claude API.
 - Multi-market grocery store (Client work): Client e-commerce build for the UK, US and Canada with cold-chain shipping rules, soup-box subscriptions, UK VAT by product type and an owner dashboard. Medusa v2 and Next.js 16.
 - Workbench (Prototype): Phone-based virtual science lab for WAEC practicals, with 20 physics, chemistry and biology practicals built and a school pilot planned for January to March 2027.
